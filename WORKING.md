@@ -22,5 +22,23 @@ narrow these rules, never loosen them.
   of the task—such as an independent research path, parallel work in a fresh
   context, or a review blind to its author—returning a compact result to the
   main loop.
+- **SF-WRK-7** Separate generation from verification. Done is decided by an
+  independent signal (compiler, deterministic tests, CI, or a fresh-context
+  reviewer blind to generation), never by the author's self-approval.
+- **SF-WRK-8** Scale review depth to blast radius and reversibility, never by
+  the authoring agent's self-classification. Determine a change's risk tier
+  monotonically in CI from a deterministic structural floor plus the owner's
+  declared high-risk map in the repository, OR'd with an independent calibrated
+  semantic classifier over the diff; fail closed to high-risk on uncertainty or
+  classifier failure. Every behavioural change receives independent post-CI
+  review; only deterministically verified non-behavioural changes clear on
+  automated gates alone. In brownfield or untested modules, lock current
+  behaviour with types or independent characterization tests before
+  refactoring, save non-trivial read-only archaeology as a durable memo on disk,
+  and migrate in complete units, removing the legacy path in the same PR.
+- **SF-WRK-9** Give every behavioural PR a body bound to its current head that
+  states intent and non-goals, load-bearing decisions and rejected
+  alternatives, raw verification evidence (commands or CI run IDs), the test
+  and grader changes, and its rollback or live post-deploy check.
 - **SF-FIN-1** Never claim a task is done, blocked, or broken without concrete
   proof, such as a passing command, compiler error, or observed system state.
