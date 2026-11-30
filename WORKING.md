@@ -23,9 +23,9 @@ narrow these rules, never loosen them.
   context, or a review blind to its author—returning a compact result to the
   main loop.
 - **SF-WRK-7** Separate generation from verification. Done needs the concrete
-  proof `SF-FIN-1` names, produced by something other than the author
-  (compiler, deterministic tests, CI); a fresh-context reviewer's verdict adds to
-  that proof and never replaces it, and the author's self-approval never counts.
+  proof `SF-FIN-1` names, produced by something other than the author (compiler,
+  deterministic tests, CI); a fresh-context reviewer's verdict adds to that
+  proof and never replaces it, and the author's self-approval never counts.
 - **SF-WRK-8** Scale review depth to blast radius and reversibility, never by
   the authoring agent's self-classification. A change is non-behavioural only
   when every file it touches is documentation other than instruction files
