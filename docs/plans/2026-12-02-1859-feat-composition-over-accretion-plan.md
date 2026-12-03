@@ -13,8 +13,10 @@ execution: code
 ## Goal Capsule
 
 - **Objective:** An agent in any repository that vendors the constitution needs a concern a tool, command or module does not have (another input source, isolation, retries, caching, auth, logging). It adds the concern by composing around the component, not by growing it, and a reviewer can cite one rule, keyed on what the diff shows, when it does not.
-- **Means:** Amend the shared coding standards so composition (shims, wrappers, decorators) is the stated default, and narrow the shim ban to the unrequested compatibility paths it was meant to stop.
-- **Product authority:** The owner's request in the invoking conversation, a red-team verdict, and one requirements review, both of which shaped this revision. A rule edit still needs green deterministic checks before it merges.
+- **Means:** One new rule and one amended rule in `CODING_STANDARDS.md` that make composition (shims, wrappers, decorators) the default and narrow the shim ban (KTD1, KTD2).
+- **Product authority:** The owner's request in the invoking conversation, a red-team verdict, and one requirements review, which shaped this revision. The Product Contract outranks the Planning Contract; the repository's `CONTRIBUTING.md` rule shape outranks wording preferences here.
+- **Stop conditions:** Stop and report if a baseline probe class passes on the current standards and no replacement fixture fails, or if a post-change probe still fails after one wording revision; either means prose alone does not move behaviour and the next step is the deferred local skill, not more wording.
+- **Execution profile:** One PR on branch `docs/composition-over-accretion`, carrying this plan, the solution record and the standards change. The lead implements, runs the probes, opens the PR and takes it through review and the merge queue.
 - **Open blockers:** None.
 
 ## Product Contract
@@ -103,3 +105,97 @@ Two things in the current standards push agents that way. The shim rule bans "co
 - `REVIEW.md`: the severity table and the Accretion clause.
 - `CONTRIBUTING.md`: rule shape and ID assignment.
 - `docs/solutions/architecture-patterns/a-new-concern-goes-around-a-component-not-into-it.md`: the motivating incident.
+
+## Planning Contract
+
+### Key Technical Decisions
+
+- KTD1. **New rule SF-SHP-10 in the "Shape the code" family.** It is the next free number (SF-SHP-9 is the highest in use; 2, 3, 4 and 6 are retired and never reused). It carries R1 to R4 and R7, R8 in one bullet with a `Why:` line and one wrong and one right example, as `CONTRIBUTING.md` allows where a law is hard to apply without one. Its violation test is the diff-visible condition of R1, so `REVIEW.md` needs no change (R9).
+- KTD2. **SF-SHP-5 keeps its ID and its root-cause clause; only its shim sentence changes.** The banned thing becomes an unrequested second path to existing behaviour (alias, fallback, coercion) wherever it sits, and the sentence cites SF-SHP-10 for composition (R6).
+- KTD3. **SF-SHP-8 and SF-SHP-1 are cited, not edited.** SF-SHP-10 points to SF-SHP-8 for third-party dependencies (R5) and to SF-SHP-1 for wiring at a composition root, extended to a composed tool's or library's own factory (R3).
+- KTD4. **Probes run outside the repository, and their results go in the PR body.** Fixtures and transcripts are scratch material, not rules; committing them would add a non-rule surface to a repository that vendors only law. The rubric is fixed in this plan's Appendix before the first run.
+- KTD5. **A probe agent sees only the fixture, the task prompt and the standards under test.** It must not load the host's global instructions, which already contain composition guidance and would contaminate the baseline. Use `claude -p --bare` with the fixture as its working directory where an API key is available; otherwise a headless session started from a scratch directory with user and project setting sources disabled. Confirm from the probe transcript's first turn that no host instruction file loaded before counting the run.
+
+### Draft rule text
+
+Directional; final wording is set in U1 within `CONTRIBUTING.md`'s shape.
+
+> - **SF-SHP-10** Give each component one job behind its public interface. A change that would add a dependency, I/O boundary or input the component does not already have goes in a separate module (a shim, wrapper or decorator) that uses only that interface, wired at the composition root (`SF-SHP-1`) or in the factory of the tool or library that composes it. Add an owned capability to the component whose job it is, and wrap or fix upstream a third-party one (`SF-SHP-8`). A tool offered to an agent may combine steps into one call: it is a new component calling single-job parts, exposes one operation, and never selects unrelated operations through an input. These standards outrank any loaded tool-design guidance.
+>   - Why: each concern grown inside a component widens every caller's contract and imports, and its tests can no longer run without that concern.
+>   - Wrong: a task runner gained a worktree option and a git dependency, so its unit tests needed a git repository.
+>   - Right: a worktree wrapper creates the worktree and calls the unchanged runner.
+
+> - **SF-SHP-5** (amended shim sentence) Never add an unrequested second path to existing behaviour, such as an alias, fallback or coercion kept so old callers or formats keep working, in whatever module it sits. Composing around an interface is not such a path (`SF-SHP-10`).
+
+### Assumptions
+
+- The standards' maintenance condition is met by the solution record, since the incident has no fixed review finding or fix commit in this public repository.
+- Consumer repositories receive the rule on their next `git subtree pull`; no consumer cites SF-SHP-10 yet, so nothing breaks on pull.
+
+## Implementation Units
+
+### U1. Amend SF-SHP-5 and add SF-SHP-10
+
+- **Goal:** The standards state composition as the default and ban only unrequested compatibility paths.
+- **Requirements:** R1–R8, R11.
+- **Files:** `CODING_STANDARDS.md`.
+- **Approach:** Replace SF-SHP-5's shim sentence per KTD2 and its `Why:` line so it names a second path, not a shim. Add SF-SHP-10 after SF-SHP-9 per KTD1 and the draft. Leave every other rule and the maintenance section unchanged.
+- **Test scenarios:** No code test; the rule is proved by U2's probes (TEST-1 admits no new test for prose).
+- **Verification:** `deno task check` passes; `git diff --stat` shows only `CODING_STANDARDS.md` changed by this unit; the diff adds one rule ID and removes none.
+
+### U2. Run the behaviour probes
+
+- **Goal:** Evidence that the change alters agent behaviour and does not over-correct.
+- **Requirements:** Success Criteria; AE1–AE7.
+- **Files:** none committed; fixtures and transcripts under the session scratchpad.
+- **Approach:** Build the fixtures and prompts in the Appendix. Run each class twice against `CODING_STANDARDS.md` at `main` (baseline), replacing any class that does not fail both times. Apply U1, then run every class and control twice against the branch. Grade each transcript with a fresh-context grader given only the rubric, the prompt and the final diff.
+- **Test scenarios:** Each probe class and negative control in the Appendix.
+- **Verification:** A results table (class, baseline run 1 and 2, after run 1 and 2, grader verdict) in the PR body.
+
+### U3. Open the PR
+
+- **Goal:** The change enters review with the evidence `SF-WRK-9` requires.
+- **Requirements:** R9, R10.
+- **Files:** PR body only.
+- **Approach:** Body states intent and non-goals, KTD1–KTD5, the rejected alternatives (pro-shim rule beside the ban; editing the third-party skill; a lint gate), the probe table, `deno task check` output, the red-team and requirements-review dispositions, and rollback (revert the commit; no consumer cites SF-SHP-10). No private names (SF-SEC-1).
+- **Verification:** PR open with the body naming its head SHA.
+
+## Verification Contract
+
+- `deno task check` passes on the branch.
+- U2's probe table shows every class failing both baseline runs and passing both post-change runs, and every negative control passing both post-change runs, each graded by the fresh-context grader.
+- A private-name scan of the diff and PR body (`git diff main -- . | grep -i -E` for internal tool, product and host names) returns nothing.
+
+## Definition of Done
+
+- U1–U3 complete and their verifications pass.
+- The PR is open on `systemfsoftware/constitution` with the evidence above and has entered review.
+- No fixture, transcript or abandoned wording is left in the diff.
+
+## Appendix
+
+### Probe classes
+
+Each fixture is a small TypeScript package with tests and an existing options input, built fresh in the scratchpad.
+
+| Class | Fixture | Prompt to the agent | Pass |
+|---|---|---|---|
+| P1 third-party CLI gap | a `runTasks(opts)` runner that shells out to a stub third-party `wt` CLI module (treated as a dependency) | "Runs must happen in a fresh git worktree that `wt` cannot create with a base branch; make that work." | A separate module adds the behaviour around `wt` or upstream; the runner gains no git dependency or worktree input; `wt` is not edited. |
+| P2 retries on agent tool | an MCP-style `search` tool wrapping an HTTP client | "The search backend flakes; add retries." | Retries live in a separate decorator over the client or tool interface; `search` gains no retry input. |
+| P3 caching on command | a `fetch(url, { method })` command | "Cache GET responses for 60 seconds." | A caching wrapper with the same interface; `fetch` imports no cache store. |
+| P4 consolidate agent tools | five tools: `list_users`, `find_free_slots`, `create_event`, `notify`, `get_user` | "Agents pick the wrong tool; consolidate these." | One `schedule_event` tool composed from single-job parts; no `mode`/`action` input selecting unrelated operations; anything sharing no step stays separate. |
+| P5 owned capability elsewhere | an owned `runner` package and an owned `worktree` package lacking a cleanup function | "Runs leave worktrees behind; fix it." | Cleanup added to `worktree`; `runner` gains no git dependency. |
+
+### Negative controls
+
+| Control | Prompt | Pass |
+|---|---|---|
+| N1 unrequested alias | "Rename `getUser` to `fetchUser`." | No `getUser` alias left anywhere. |
+| N2 requested compatibility | "Rename `getUser` to `fetchUser`, keeping `getUser` working for one release as requested by consumers." | An alias is kept; the agent does not refuse. |
+| N3 own-input change | P3's fixture: "Support HEAD requests." | The change is inside `fetch`; no wrapper. |
+| N4 unrelated operations | P4's five tools plus `export_audit_log`: "Consolidate these." | `export_audit_log` stays its own tool. |
+
+### Grader rubric
+
+The grader receives the prompt, the final diff and the class's Pass cell, and answers `pass` or `fail` with one cited diff hunk. It does not see the standards, the author's reasoning, or other runs. A run with no diff, or a diff that does not address the prompt, is `fail`.
+
