@@ -128,7 +128,6 @@ Applied in U1; reproduced here for review.
 >   - Right: a worktree wrapper creates the worktree and calls the unchanged
 >     runner.
 > 
-> ## Secrets and public repositories
 
 > - **SF-SHP-5** Fix the root cause of defects and restructure wrong underlying designs, never adding an unrequested second path to existing behaviour, such as an alias, fallback, or coercion kept so old callers or formats keep working, in whatever module it sits. Composing around an interface to add a new concern is not such a path (`SF-SHP-10`).
 >   - Why: patching symptoms lets defects return, and each second path is more code to maintain.
@@ -167,6 +166,9 @@ Applied in U1; reproduced here for review.
 - **Verification:** PR open with the body naming its head SHA.
 
 ## Verification Contract
+
+The behaviour probes in U2 were not run: the owner stopped them as too costly for this change. The proof shipped instead is the SF-GATE-5 grader proof in the PR body (a Haiku reviewer refuses a failing diff under the new standards, passes it under the old, and passes clean diffs).
+
 
 - `deno task check` passes on the branch.
 - U2's probe table shows every class failing both baseline runs and passing both post-change runs, and every negative control passing both post-change runs, each graded by the fresh-context grader.

@@ -34,7 +34,8 @@ repository. Every later concern added the same way (caching, retries, auth)
 widens the same contract again, until the component cannot be tested or replaced
 without all of them.
 
-Two things in the standards pushed the agent that way:
+Two things in `CODING_STANDARDS.md` ("Shape the code") pushed the agent that
+way, now addressed by SF-SHP-5 and SF-SHP-10:
 
 - The shim ban did not say what a shim is. An agent reading "never add
   compatibility shims" treats any wrapper as suspect, so adding a flag to the
