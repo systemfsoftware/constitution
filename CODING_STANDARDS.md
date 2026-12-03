@@ -43,12 +43,12 @@ A state the compiler refuses needs no test and cannot return unnoticed.
   body.
   - Why: it costs no test run, fails when the state becomes constructable again,
     and passes for that reason only.
-- **SF-IMP-5** Never write or propose an integration, end-to-end, or microVM
-  test for an invariant a type can enforce; enforce it in types (`SF-IMP-1`).
-  Test at runtime only behaviour the compiler cannot prove (decoding external
-  data, peer responses, timing, or database and runtime behaviour). Run tests at
-  the lightest tier reaching that boundary and name the covered behaviour in any
-  test proposal.
+- **SF-IMP-5** Never write or propose an integration or end-to-end test for an
+  invariant a type can enforce; enforce it in types (`SF-IMP-1`). Test at
+  runtime only behaviour the compiler cannot prove (decoding external data, peer
+  responses, timing, or database and runtime behaviour). Run tests at the
+  lightest isolation reaching that boundary and name the covered behaviour in
+  any test proposal.
   - Why: slow tests tie up shared hosts while proving less than a compile error.
 
 ## Tests
@@ -80,10 +80,14 @@ A state the compiler refuses needs no test and cannot return unnoticed.
     good test hides defects.
 - **SF-TST-6** Keep unit tests deterministic and isolated: no child processes,
   real clocks, network calls, host ports, host file system, or shared state
-  across tests. Put I/O tests in adapter suites and run them where repo testing
-  rules specify.
-  - Why: tests that spawn processes or sleep stall the host and fail on timing
-    rather than code defects.
+  across tests. Put I/O tests in adapter suites, each exercising one adapter
+  through its port against its backing resource or a compatible engine, in the
+  isolation the adapter needs (an in-process engine, a container, or a virtual
+  machine), never the subject's own logic driven through real I/O, and run them
+  where repo testing rules specify.
+  - Why: I/O in unit tests fails on timing rather than code defects, and driving
+    the subject's logic through real I/O hides whether the logic or the adapter
+    broke.
 - **SF-TST-7** Treat a property-test timeout as a design failure. Fix its input
   schema, or delete the test if it encodes one specific scenario. Never raise
   its timeout, lower its run count, or narrow its generator.

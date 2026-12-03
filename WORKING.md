@@ -7,8 +7,8 @@ narrow these rules, never loosen them.
 - **SF-WRK-1** Deliver the whole task. Stop only when merged, in the merge
   queue, or blocked by something only the owner holds, and state which applies.
 - **SF-WRK-2** Do reversible work without asking.
-- **SF-WRK-4** Never run full test suites, end-to-end tests, or microVM runs on
-  shared hosts; leave them to CI.
+- **SF-WRK-4** Never run full test suites, end-to-end tests, or tests that boot
+  a container or virtual machine on shared hosts; leave them to CI.
 - **SF-WRK-5** Before any destructive or broad action, restate the instruction's
   verb and object in one line and act strictly on that, not on a nearby
   interpretation.
