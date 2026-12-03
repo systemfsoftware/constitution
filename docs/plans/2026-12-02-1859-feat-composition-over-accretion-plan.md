@@ -14,9 +14,9 @@ execution: code
 
 - **Objective:** An agent in any repository that vendors the constitution needs a concern a tool, command or module does not have (another input source, isolation, retries, caching, auth, logging). It adds the concern by composing around the component, not by growing it, and a reviewer can cite one rule, keyed on what the diff shows, when it does not.
 - **Means:** One new rule and one amended rule in `CODING_STANDARDS.md` that make composition (shims, wrappers, decorators) the default and narrow the shim ban (KTD1, KTD2).
-- **Product authority:** The owner's request. The Product Contract outranks the Planning Contract; the repository's `CONTRIBUTING.md` rule shape outranks wording preferences here.
+- **Product authority:** The originating request. The Product Contract outranks the Planning Contract; the repository's `CONTRIBUTING.md` rule shape outranks wording preferences here.
 - **Stop conditions:** Stop and report if a baseline probe class passes on the current standards and no replacement fixture fails, or if a post-change probe still fails after one wording revision; either means prose alone does not move behaviour and the next step is the deferred local skill, not more wording.
-- **Execution profile:** One PR on branch `docs/composition-over-accretion`, carrying this plan, the solution record and the standards change. The lead implements, runs the probes, opens the PR and takes it through review and the merge queue.
+- **Execution profile:** One PR on branch `docs/composition-over-accretion`, carrying this plan, the solution record and the standards change.
 - **Open blockers:** None.
 
 ## Product Contract
@@ -54,7 +54,7 @@ Two things in the current standards push agents that way. The shim rule bans "co
 
 **Shims**
 
-- R6. A shim, wrapper or decorator that composes around an interface is encouraged under R3. What stays banned is an unrequested second path to behaviour that already exists, such as an alias, a fallback, or a coercion kept so old callers, formats or failure cases keep working, in whatever module it sits. A compatibility path the owner or the task asks for is allowed.
+- R6. A shim, wrapper or decorator that composes around an interface is encouraged under R3. What stays banned is an unrequested second path to behaviour that already exists, such as an alias, a fallback, or a coercion kept so old callers, formats or failure cases keep working, in whatever module it sits. A compatibility path the task asks for is allowed.
 
 **Agent-facing tools**
 
@@ -167,12 +167,10 @@ Applied in U1; reproduced here for review.
 
 ## Verification Contract
 
-The behaviour probes in U2 were not run: the owner stopped them as too costly for this change. The proof shipped instead is the SF-GATE-5 grader proof in the PR body (a Haiku reviewer refuses a failing diff under the new standards, passes it under the old, and passes clean diffs).
-
+The behaviour probes in U2 were not run. The proof shipped instead is the SF-GATE-5 grader proof in the PR body (a Haiku reviewer refuses a failing diff under the new standards, passes it under the old, and passes clean diffs).
 
 - `deno task check` passes on the branch.
-- U2's probe table shows every class failing both baseline runs and passing both post-change runs, and every negative control passing both post-change runs, each graded by the fresh-context grader.
-- A private-name scan of the diff and PR body against the lead's private-name list, kept outside this public repository, returns nothing.
+- A private-name scan of the diff and PR body against a private-name list kept outside this public repository returns nothing.
 
 ## Definition of Done
 

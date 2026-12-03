@@ -22,9 +22,9 @@ An agent needed git worktree isolation for runs of an internal task runner. The
 worktree behaviour it wanted was missing from the third-party worktree CLI the
 team already used. The agent proposed adding worktree creation and cleanup to
 the task runner itself, because the task runner was the code it had open. The
-owner refused it as a leaky abstraction: the gap was in the worktree tool, and
-the fix was a small component around that CLI, which the task runner could call
-or ignore.
+proposal was refused as a leaky abstraction: the gap was in the worktree tool,
+and the fix was a small component around that CLI, which the task runner could
+call or ignore.
 
 ## What went wrong
 
