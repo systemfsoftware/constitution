@@ -46,11 +46,11 @@ Two things in the standards pushed the agent that way:
 
 ## The pattern
 
-Ask what the change adds to the component. If it adds a dependency, I/O boundary
-or input the component did not already have, it goes in a separate component (a
-shim, wrapper or decorator) that uses the original's public interface, wired
-where the caller assembles its parts. A change that needs none of those, such as
-a new value of an existing input, stays inside.
+Ask what the change makes the component import or call. If it brings a
+dependency or I/O boundary the component does not already use, it goes in a
+separate component (a shim, wrapper or decorator) that uses the original's
+public interface, wired at the composition root. New plain-data inputs, tighter
+types and new values of existing inputs stay inside.
 
 For owned code, the capability goes in whichever owned component's job it is,
 which may not be the one at hand, and that edit is held to the same test. For a
@@ -59,8 +59,8 @@ fork it.
 
 What stays banned is an unrequested second path to behaviour that already
 exists: an alias, fallback or coercion kept so old callers or formats keep
-working, in whatever module it sits.
+working, in whatever module it sits, including a wrapper.
 
 An agent tool may combine several steps into one call for the model. It is a new
-component that calls single-job parts and exposes one operation; operations that
-share no step stay separate tools.
+component that calls single-job parts, and it never takes an input that selects
+among operations sharing no step.

@@ -33,7 +33,7 @@ Two things in the current standards push agents that way. The shim rule bans "co
 
 ### Key Decisions
 
-- **Key the rule on what the diff shows, never on judgement of a component's purpose.** Whether a concern is "part of the component's job" can be argued either way; whether the diff adds a dependency, I/O boundary or input is visible. Governs R1, R2.
+- **Key the rule on what the diff shows, never on judgement of a component's purpose.** Whether a concern is "part of the component's job" can be argued either way; whether the diff adds a dependency or I/O boundary is visible; plain-data inputs are excluded so type tightening (SF-IMP-1) and core-shell data flow (SF-SHP-1) stay legal. Governs R1, R2.
 - **Shims and decorators are the encouraged pattern; only unrequested compatibility paths stay banned.** The request asks to encourage shims and decorators that compose. Governs R6.
 - **The existing dependency rule is cited, not rewritten.** It already says to fix owned code in place, and to change the design or fix a dependency upstream rather than patch it. Governs R4, R5.
 - **A composed tool is a new component.** Combining steps for a model is a new component whose one job is the combination; the rule applies to the parts it calls and to the tool itself. Governs R7.
@@ -43,8 +43,8 @@ Two things in the current standards push agents that way. The shim rule bans "co
 
 **What counts as growing a component**
 
-- R1. A change grows a component, and is a violation, when it adds to the component a dependency, I/O boundary, or input that the component did not already have.
-- R2. A change that needs none of those (a new value of an existing input, a bug fix, or a merged duplicate path) stays inside the component and is not wrapped.
+- R1. A change grows a component, and is a violation, when it makes the component import or call a dependency or I/O boundary it did not already use.
+- R2. A change that needs neither (a new plain-data input, a tighter type, a new value of an existing input, a bug fix, or a merged duplicate path) stays inside the component and is not wrapped.
 - R3. A concern that would grow a component is added as a separate component, in its own module, that uses only the original's public interface. It is wired at the composition root; a library exports it for the consuming application's root to wire.
 
 **Dependencies and owned code**
@@ -58,8 +58,8 @@ Two things in the current standards push agents that way. The shim rule bans "co
 
 **Agent-facing tools**
 
-- R7. A tool offered to a model may combine several steps into one call. The tool is a new component that calls single-job parts, and it exposes one operation; operations that share no step stay separate tools rather than being selected by an input.
-- R8. The rule applies to agent tools exactly as to any other code. Where tool-design guidance an agent has loaded conflicts with the standards, the standards govern.
+- R7. A tool offered to a model may combine several steps into one call. The tool is a new component that calls single-job parts, and it exposes one operation; operations that share no step stay separate tools rather than being selected by an input, a condition a reviewer reads from the tool's input schema and call graph.
+- R8. The rule applies to agent tools exactly as to any other code, so it governs a tool whatever tool-design guidance the agent loaded; the standards themselves name no skill.
 
 **Review and evidence**
 
@@ -120,12 +120,17 @@ Two things in the current standards push agents that way. The shim rule bans "co
 
 Applied in U1; reproduced here for review.
 
-> - **SF-SHP-10** Give each component one job behind its public interface: put a change that would add a dependency, I/O boundary, or input the component does not already have in a separate module (a shim, wrapper, or decorator) that uses only that interface and is wired at the composition root (`SF-SHP-1`), and keep a change that needs none of those inside the component. Add an owned capability to the component whose job it is and wrap or fix upstream a third-party one (`SF-SHP-8`); a tool offered to an agent may combine steps as a new component calling single-job parts, never selecting unrelated operations through an input, whatever tool-design guidance is loaded.
->   - Why: each concern grown inside a component widens every caller's contract and imports, and its tests can no longer run without that concern.
->   - Wrong: a task runner gained a worktree option and a git dependency, so its unit tests needed a git repository.
->   - Right: a worktree wrapper creates the worktree and calls the unchanged runner.
+> - **SF-SHP-10** Give each component one job: put a change that would make it import or call a dependency or I/O boundary it does not already use in a separate module (a shim, wrapper, or decorator) that uses only its public interface and is wired at the composition root (`SF-SHP-1`); when the capability belongs to another owned component, add it there, and wrap or fix upstream a third-party one (`SF-SHP-8`). A tool offered to an agent may combine steps into one call as a new component calling single-job parts, but never takes an input that selects among operations sharing no step.
+>   - Why: each concern grown inside a component widens every caller's contract
+>     and imports, and its tests can no longer run without that concern.
+>   - Wrong: a task runner gained a worktree option and a git dependency, so its
+>     unit tests needed a git repository.
+>   - Right: a worktree wrapper creates the worktree and calls the unchanged
+>     runner.
+> 
+> ## Secrets and public repositories
 
-> - **SF-SHP-5** Fix the root cause of defects; restructure wrong underlying designs. Never add an unrequested second path to existing behaviour, such as an alias, fallback, or coercion kept so old callers or formats keep working, in whatever module it sits. Composing around an interface is not such a path (`SF-SHP-10`).
+> - **SF-SHP-5** Fix the root cause of defects and restructure wrong underlying designs, never adding an unrequested second path to existing behaviour, such as an alias, fallback, or coercion kept so old callers or formats keep working, in whatever module it sits. Composing around an interface to add a new concern is not such a path (`SF-SHP-10`).
 >   - Why: patching symptoms lets defects return, and each second path is more code to maintain.
 
 ### Assumptions
