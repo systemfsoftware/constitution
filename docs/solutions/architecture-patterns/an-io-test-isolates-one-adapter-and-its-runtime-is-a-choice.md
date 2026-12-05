@@ -51,9 +51,12 @@ on logic defects, runs slowly, and cannot say which side broke.
 - Choose the adapter's isolation by what it needs. For a database, that is an
   in-memory engine first (SQLite on `:memory:`, PGlite), then a container or a
   virtual machine only for what those cannot do.
-- Test the whole system on real services in the end-to-end suite.
+- Test the whole system on real services as an integration test at the lightest
+  runtime that reaches those services.
 - Keep the shared-host limit on what is heavy, not on one runtime by name:
-  `SF-WRK-4` covers any test that boots a container or virtual machine.
+  `SF-WRK-4` keeps full-repository suites, microVM runs and multi-service
+  browser stacks in CI, and admits a scoped single-container run locally when it
+  fits the host's budget.
 
 ## Why This Matters
 
