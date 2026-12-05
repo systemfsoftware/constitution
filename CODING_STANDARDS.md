@@ -43,12 +43,12 @@ A state the compiler refuses needs no test and cannot return unnoticed.
   body.
   - Why: it costs no test run, fails when the state becomes constructable again,
     and passes for that reason only.
-- **SF-IMP-5** Never write or propose an integration or end-to-end test for an
-  invariant a type can enforce; enforce it in types (`SF-IMP-1`). Test at
-  runtime only behaviour the compiler cannot prove (decoding external data, peer
-  responses, timing, or database and runtime behaviour). Run tests at the
-  lightest isolation reaching that boundary and name the covered behaviour in
-  any test proposal.
+- **SF-IMP-5** Never write or propose an integration test (embedded,
+  local-runtime, container, or microVM) for an invariant a type or formal proof
+  can enforce; enforce it in types (`SF-IMP-1`). Test at runtime only behaviour
+  the compiler cannot prove (decoding external data, peer responses, timing, or
+  database and runtime behaviour). Run tests at the lightest runtime reaching
+  that boundary and name the covered behaviour in any test proposal.
   - Why: slow tests tie up shared hosts while proving less than a compile error.
 
 ## Tests
