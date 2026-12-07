@@ -1,7 +1,7 @@
 {
   "version": "5",
   "specifiers": {
-    "npm:@commitlint/config-conventional@^21.2.4": "21.3.0"
+    "npm:@commitlint/config-conventional@^21.3.0": "21.3.0"
   },
   "npm": {
     "@commitlint/config-conventional@21.3.0": {
@@ -47,7 +47,7 @@
   },
   "workspace": {
     "dependencies": [
-      "npm:@commitlint/config-conventional@^21.2.4"
+      "npm:@commitlint/config-conventional@^21.3.0"
     ]
   }
 }
