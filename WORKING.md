@@ -38,7 +38,12 @@ narrow these rules, never loosen them.
   which combines a deterministic structural floor and the owner's declared
   high-risk paths with an independent calibrated classifier and fails closed;
   where a repository has no risk check, every behavioural change is high-risk.
-  Every behavioural change receives independent review after its checks pass.
+  Every behavioural change receives independent review after its checks pass,
+  except a bounded post-review fix delta on a PR that already holds an
+  independent review receipt, when the repository's calibrated, fail-closed
+  risk check verifies that the cumulative delta since that receipt addresses
+  only cited findings within structural bounds and introduces no new behaviour
+  or high-risk touch.
   Before refactoring brownfield or untested code, commit characterization tests
   that pass against the unmodified code; record non-trivial read-only
   archaeology as a committed file under `docs/` in the same PR; and migrate in
