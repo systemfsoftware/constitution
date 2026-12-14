@@ -1,7 +1,7 @@
 {
   "version": "5",
   "specifiers": {
-    "npm:@commitlint/config-conventional@^21.2.4": "21.3.0"
+    "npm:@commitlint/config-conventional@^21.3.0": "21.3.0"
   },
   "npm": {
     "@commitlint/config-conventional@21.3.0": {
@@ -33,8 +33,8 @@
         "@conventional-changelog/template"
       ]
     },
-    "conventional-commits-parser@7.1.4": {
-      "integrity": "sha512-TW3PZHi6hwF4cyu7KKc4kNqD1cgg8AkkK5ge9+zsEfpjaSXOeeIQyNWBr7kx5hR2wFuKVmr0be37RzcpmACQIA==",
+    "conventional-commits-parser@7.1.5": {
+      "integrity": "sha512-k+KGBaz5+kLad1LGWR2QbmOnFAX66AmKYfsmm4fXUjpVSFI6c6WgL9Vr8P71OXZyXpWPXS0yxKvrSPGNDCFchw==",
       "dependencies": [
         "@simple-libs/stream-utils",
         "argue-cli"
@@ -47,7 +47,7 @@
   },
   "workspace": {
     "dependencies": [
-      "npm:@commitlint/config-conventional@^21.2.4"
+      "npm:@commitlint/config-conventional@^21.3.0"
     ]
   }
 }
