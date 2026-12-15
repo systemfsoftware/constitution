@@ -50,9 +50,21 @@ A state the compiler refuses needs no test and cannot return unnoticed.
   database and runtime behaviour). Run tests at the lightest runtime reaching
   that boundary and name the covered behaviour in any test proposal.
   - Why: slow tests tie up shared hosts while proving less than a compile error.
+- **OPS-11** After reading a failure trace or telemetry, audit why types,
+  boundary schemas, linters, or build checks allowed the defect to pass before
+  proposing a runtime fix. Close every statically visible defect at compile or
+  check time (`SF-IMP-1`, `SF-IMP-4`); when the defect is strictly
+  runtime-dependent, record why no static constraint could prevent it.
+  - Why: a runtime patch leaves the path that let the defect through open.
 
 ## Tests
 
+- **OPS-4** A bug fix ships its refusal assertion or outcome test in the same
+  PR, never only a test proposal; when telemetry found no signal for the failing
+  path, it also ships the span that would have shown it. Pair the fix with its
+  same-PR learning in `docs/solutions/`.
+  - Why: a test or trace deferred to a follow-up did not protect the fix that
+    shipped, and a proposal-only reply leaves the defect free to return.
 - **SF-TST-1** Test the published surface with real inputs and outputs, using
   only what consumers import or call, never package internals. A type assertion
   under `SF-IMP-4` is not a test and may import internal types.
