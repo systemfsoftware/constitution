@@ -29,11 +29,21 @@ criteria and review policy.
 
 1. Vendor this repository into your project at `repos/constitution/` using
    `git subtree`.
-2. Add the generated standards file and the shared review policy to your
-   repository's root `REVIEW.md`, each on a line of its own:
+2. Add the coding standards and the shared review policy to your repository's
+   root `REVIEW.md`, each on a line of its own. If the repository has no coding
+   rules of its own, use the generated root copy:
 
    ```text
    @CODING_STANDARDS.md
+   @repos/constitution/REVIEW.md
+   ```
+
+   If the repository has local coding rules in its own root
+   `CODING_STANDARDS.md`, include the shared standards from the vendored path
+   instead:
+
+   ```text
+   @repos/constitution/CODING_STANDARDS.md
    @repos/constitution/REVIEW.md
    ```
 
@@ -45,8 +55,10 @@ criteria and review policy.
    copies = [{ from = "CODING_STANDARDS.md", to = "CODING_STANDARDS.md" }]
    ```
 
-   On update, the subtree tool writes the copy with a generated-file header and
-   the shared text verbatim.
+   Where your repository uses a `subtrees.toml` update tool, it writes the copy
+   with a generated-file header and the shared text verbatim. Otherwise copy
+   `repos/constitution/CODING_STANDARDS.md` with the same one-line header
+   whenever you update the vendored tree.
 4. Route agents to the shared files from your repository's `AGENTS.md`. Point
    them to `CODING_STANDARDS.md` and `REVIEW.md` under the trigger "you plan,
    write, review or propose a test", and to `GRADERS.md` under "you build or
@@ -60,14 +72,16 @@ criteria and review policy.
    ```
 
 > [!NOTE]
-> `@` imports are expanded by Claude Code. Review tools that see only the files
-> attached to a review do not follow the include chain, so the root
-> `CODING_STANDARDS.md` must be a real file. Review tools locate standards files
+> `@` imports are expanded by Claude Code only. Other review tools and harnesses
+> need the reviewed files attached, with their `@` lines expanded and links
+> resolved. The root `CODING_STANDARDS.md` and `REVIEW.md` must be real files,
+> never symlinks, because a tool that reads a symlink through git gets the
+> target path instead of the file contents. Review tools locate standards files
 > by placement; the vendored copy in `repos/constitution/` otherwise governs
 > only `repos/constitution/`. A repository with local rules keeps them in its
-> own `CODING_STANDARDS.md` and still receives the organization's rules through
-> the `REVIEW.md` include. A repository with no rules of its own uses the
-> generated root copy described above.
+> own `CODING_STANDARDS.md` and includes the shared standards from
+> `repos/constitution/CODING_STANDARDS.md`. A repository with no rules of its
+> own uses the generated root copy and `@CODING_STANDARDS.md`.
 
 ## Update the vendored copy
 
