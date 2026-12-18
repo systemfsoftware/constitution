@@ -29,33 +29,45 @@ criteria and review policy.
 
 1. Vendor this repository into your project at `repos/constitution/` using
    `git subtree`.
-2. Add both shared files to your repository's root `REVIEW.md`, each on a line
-   of its own:
+2. Add the generated standards file and the shared review policy to your
+   repository's root `REVIEW.md`, each on a line of its own:
 
    ```text
-   @repos/constitution/CODING_STANDARDS.md
+   @CODING_STANDARDS.md
    @repos/constitution/REVIEW.md
    ```
 
 3. Keep repository-specific rules in your own root `CODING_STANDARDS.md` and
-   `REVIEW.md`. If your repository has no rules of its own, symlink its root
-   `CODING_STANDARDS.md` to `repos/constitution/CODING_STANDARDS.md`.
+   `REVIEW.md`. If your repository has no rules of its own, declare a root copy
+   of `CODING_STANDARDS.md` in your subtree configuration:
+
+   ```toml
+   copies = [{ from = "CODING_STANDARDS.md", to = "CODING_STANDARDS.md" }]
+   ```
+
+   On update, the subtree tool writes the copy with a generated-file header and
+   the shared text verbatim.
 4. Route agents to the shared files from your repository's `AGENTS.md`. Point
    them to `CODING_STANDARDS.md` and `REVIEW.md` under the trigger "you plan,
    write, review or propose a test", and to `GRADERS.md` under "you build or
    change a check". Do not `@`-import those files into an always-loaded file.
-5. Import `repos/constitution/WORKING.md` into your always-on `AGENTS.md` or
-   `CLAUDE.md` on a line of its own:
+5. Import `repos/constitution/WORKING.md` into an always-on `AGENTS.md` or
+   `CLAUDE.md`. The `@` import below reaches Claude Code only; other harnesses
+   need `WORKING.md` in their own always-on file:
 
    ```text
    @repos/constitution/WORKING.md
    ```
 
 > [!NOTE]
-> If a repository has its own root `CODING_STANDARDS.md`, it still receives the
-> organization's rules through the `REVIEW.md` include. Review tools locate
-> standards files by placement, so the vendored copy in `repos/constitution/`
-> otherwise governs only `repos/constitution/`.
+> `@` imports are expanded by Claude Code. Review tools that see only the files
+> attached to a review do not follow the include chain, so the root
+> `CODING_STANDARDS.md` must be a real file. Review tools locate standards files
+> by placement; the vendored copy in `repos/constitution/` otherwise governs
+> only `repos/constitution/`. A repository with local rules keeps them in its
+> own `CODING_STANDARDS.md` and still receives the organization's rules through
+> the `REVIEW.md` include. A repository with no rules of its own uses the
+> generated root copy described above.
 
 ## Update the vendored copy
 
