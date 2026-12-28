@@ -1,7 +1,7 @@
 {
   "version": "5",
   "specifiers": {
-    "npm:@commitlint/config-conventional@^21.2.4": "21.3.0"
+    "npm:@commitlint/config-conventional@^21.3.0": "21.3.0"
   },
   "npm": {
     "@commitlint/config-conventional@21.3.0": {
@@ -18,23 +18,23 @@
         "picocolors"
       ]
     },
-    "@conventional-changelog/template@1.4.1": {
-      "integrity": "sha512-mHyyEL0eIEqJ6+aF24+AdZRo4bu4W5GdUiCiCx5X7kfDY51ye8GQJ264uOINObrRSKxtSRCOWPpl9hbOy4UzxQ=="
+    "@conventional-changelog/template@1.4.2": {
+      "integrity": "sha512-yi7WlxTPq/SzXDCAKAo5IaaacwUh7qiWyosGKbnBrSUIs3gh/ygQ4kV1AQ7OoVDQBF9qmwGxpfvyEosws9abKQ=="
     },
-    "@simple-libs/stream-utils@2.0.0": {
-      "integrity": "sha512-fCTuZK4QBa+39Oz9l4OGfJfz+GpwCp3AqO7Zch3to99xHPgstVsRFpeQ8LNd2o1Gv8raL2mCFwiaHh7bFSp5DQ=="
+    "@simple-libs/stream-utils@2.0.1": {
+      "integrity": "sha512-9UmAXNphfTtCuaecuE3TSfLxRL2v5Tc2N9DrAtGP0Zr/y6z3m3F/LytrO+8OvuxgV+W0vMrp2y7cOQEHmJAq3g=="
     },
     "argue-cli@3.2.1": {
       "integrity": "sha512-h8QG03KSAympQnbZe0k5h/mnQCCkoKO9rVQ0L+F99+NNTV4vm18Lq70WwIKE0aLN3mM1EUf42l960bl6Dd0jOw=="
     },
-    "conventional-changelog-conventionalcommits@10.4.1": {
-      "integrity": "sha512-jS1LRFSbRoAr6JbhhRy1JYfNNUj5LM3+v49hRE03CgccsiYqgdVj/RTmrw4J1rylrqijHwdOlJWiJa61JHOgHg==",
+    "conventional-changelog-conventionalcommits@10.4.3": {
+      "integrity": "sha512-QdZaVUsgAa2TGNmpiUi+oIcqW/jL4q2N4hoG9z6qoTk7LRY7/+PLBeDEqkdVtXTan1LRF7utdp3tOONOkmb+6w==",
       "dependencies": [
         "@conventional-changelog/template"
       ]
     },
-    "conventional-commits-parser@7.1.4": {
-      "integrity": "sha512-TW3PZHi6hwF4cyu7KKc4kNqD1cgg8AkkK5ge9+zsEfpjaSXOeeIQyNWBr7kx5hR2wFuKVmr0be37RzcpmACQIA==",
+    "conventional-commits-parser@7.1.6": {
+      "integrity": "sha512-24xPCpLfsfrvxODfeEQAWy075a3+3hmi2ROWTk8yTS9vM61gI2xhjDJzWAf/gfMG1dp+s9YipCbKAewD+QjBVA==",
       "dependencies": [
         "@simple-libs/stream-utils",
         "argue-cli"
@@ -47,7 +47,7 @@
   },
   "workspace": {
     "dependencies": [
-      "npm:@commitlint/config-conventional@^21.2.4"
+      "npm:@commitlint/config-conventional@^21.3.0"
     ]
   }
 }
