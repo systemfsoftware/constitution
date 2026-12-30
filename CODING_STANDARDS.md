@@ -47,17 +47,32 @@ A state the compiler refuses needs no test and cannot return unnoticed.
   local-runtime, container, or microVM) for an invariant a type or formal proof
   can enforce; enforce it in types (`SF-IMP-1`). Test at runtime only behaviour
   the compiler cannot prove (decoding external data, peer responses, timing, or
-  database and runtime behaviour). Run tests at the lightest runtime reaching
-  that boundary and name the covered behaviour in any test proposal.
+  database and runtime behaviour). A pure invariant closed by a formal proof
+  needs no runtime integration test re-checking that proof. Run tests at the
+  lightest runtime reaching that boundary and name the covered behaviour in any
+  test proposal.
   - Why: slow tests tie up shared hosts while proving less than a compile error.
+- **SF-IMP-6** Recoverable failures travel as typed errors with their cause
+  kept, and `die` is only for our own broken invariants. Modules calling
+  `Workflow.make` on imported `Workflow` handle `Result` and `Option` with
+  `Result.match`, `Result.all` or `Option.match` rather than `getOrThrow`,
+  `getOrThrowWith` or `throw`. Outside `Workflow.make` decision modules this
+  rule bans neither `getOrThrow` nor `orDie`, and infallible encoders are
+  unrestricted.
+  - Why: swallowed causes and thrown unwraps hide the failure a caller must
+    handle, while a blanket ban breaks infallible encoders outside decisions.
 
 ## Tests
 
-- **SF-TST-1** Test the published surface with real inputs and outputs, using
-  only what consumers import or call, never package internals. A type assertion
-  under `SF-IMP-4` is not a test and may import internal types.
-  - Why: tests bypassing the published interface can pass when the shipped
-    artifact is broken.
+- **SF-TST-1** Choose the narrowest honest seam for what the test claims. Test
+  consumer contracts with real inputs and outputs through the published entry
+  consumers import or call. Test exported pure decision or algorithm functions
+  from a same-package `src/**/__tests__` test by relative import into `src`,
+  adding no export or subpath import for a test. Test private logic in an
+  `import.meta.vitest` block in its own file, and an adapter through its port. A
+  type assertion under `SF-IMP-4` is not a test and may import internal types.
+  - Why: the narrowest seam that observes the behaviour fails when that
+    behaviour breaks, while widening exports for tests bends the public surface.
 - **SF-TST-2** Derive expected values from an oracle independent of the code
   under test (requirement literal, independent fixture, law between two views,
   or second implementation).
